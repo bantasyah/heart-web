@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Heart</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .heart {
+            width: 100px;
+            height: 90px;
+            position: relative;
+            animation: beat 1s infinite;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 50px;
+            height: 80px;
+            position: absolute;
+            left: 50px;
+            top: 0;
+            background: red;
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart"></div>
+    <script>
+        // JavaScript sederhana untuk menambahkan interaktivitas (opsional)
+        const heart = document.querySelector('.heart');
+        heart.addEventListener('click', () => {
+            alert('❤️ Hati yang meriah!');
+        });
+    </script>
+</body>
+</html>
